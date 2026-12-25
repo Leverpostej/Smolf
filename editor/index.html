@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smolf map editor</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="editor.css">
+</head>
+<body>
+  <header id="topbar">
+    <a class="brand" href="../" title="Back to the game">Smolf <small>map editor</small></a>
+    <div class="group">
+      <button type="button" data-act="new" title="New map">New</button>
+      <button type="button" data-act="open" title="Open a map file (or drop one on the editor)">Open</button>
+      <button type="button" data-act="save" title="Download the map file (Ctrl+S)">Save</button>
+    </div>
+    <div class="group">
+      <button type="button" data-act="test" class="play" title="Play this map in the game, in a new tab">▶ Test Play</button>
+    </div>
+    <div class="group">
+      <button type="button" data-act="undo" title="Undo (Ctrl+Z)">↶ Undo</button>
+      <button type="button" data-act="redo" title="Redo (Ctrl+Shift+Z)">↷ Redo</button>
+    </div>
+    <div class="group">
+      <button type="button" data-act="grid" title="Tile grid (G)">Grid</button>
+      <button type="button" data-act="fit" title="Whole map (0)">Fit</button>
+      <button type="button" data-act="shapes" title="Show collision shapes (O)">Shapes</button>
+    </div>
+    <span id="coords"></span>
+    <span id="draft-state"></span>
+    <a class="toplink" href="types.html" target="_blank" title="Obstacle type designer (opens in a new tab)">Obstacle types →</a>
+  </header>
+
+  <aside id="layers"><h2>Layers</h2><ul></ul></aside>
+  <main id="stage"><canvas id="view"></canvas><div id="status"></div></main>
+  <aside id="side">
+    <section id="props"><h2>Map</h2><div class="body"></div></section>
+    <section id="validation"><h2>Checks</h2><div class="body"></div></section>
+  </aside>
+
+  <footer id="catalog">
+    <nav class="tabs"></nav>
+    <div class="shelf">
+      <div class="shelf-head">
+        <input type="search" class="search" placeholder="Search…" aria-label="Search the catalog">
+        <span class="shelf-note"></span>
+      </div>
+      <div class="items"></div>
+    </div>
+    <div class="options"></div>
+  </footer>
+
+  <input type="file" id="open-file" accept="application/json,.json" hidden>
+  <div id="dialog" hidden></div>
+  <div id="drop-hint" hidden>Drop a map file to open it</div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

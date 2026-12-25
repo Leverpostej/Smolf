@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smolf determinism check</title>
+  <style>
+    body { font: 15px system-ui, sans-serif; margin: 20px; background: #f6efd8; color: #2b2a1f; }
+    h1 { font-size: 20px; } .pass { color: #2e7d32; font-weight: 800; } .fail { color: #b3261e; font-weight: 800; }
+    li { margin: 4px 0; } code { font-size: 12px; } #ua { color: #6a6650; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Smolf determinism check <span id="verdict">running…</span></h1>
+  <div id="ua"></div>
+  <ul id="out"></ul>
+  <p>The same recorded shots as <code>node tests/determinism.test.mjs</code>, replayed in this browser and
+    compared with <code>tests/golden/determinism.json</code>. Every browser must show PASS.</p>
+  <script type="module" src="browser-determinism.js"></script>
+</body>
+</html>

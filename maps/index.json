@@ -1,0 +1,7 @@
+{
+  "maps": [
+    {"id": "test-01", "file": "test-01.json", "name": "Test Lawn"},
+    {"id": "test-02", "file": "test-02.json", "name": "Long Garden"},
+    {"id": "zoo-01", "file": "zoo-01.json", "name": "Obstacle Zoo"}
+  ]
+}

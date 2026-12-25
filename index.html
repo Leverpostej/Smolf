@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Smolf</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="game/ui.css">
+</head>
+<body>
+  <canvas id="view"></canvas>
+  <div id="hud" hidden></div>
+  <div id="sysctl" hidden>
+    <button type="button" id="sys-menu" class="cam-btn" title="Menu (Esc)" aria-label="Menu">☰</button>
+    <button type="button" id="sys-mute" class="cam-btn" title="Sound (M)" aria-label="Sound on or off">🔊</button>
+  </div>
+  <div id="camctl" hidden>
+    <button type="button" id="cam-fast" class="cam-btn" title="Fast-forward this shot (F)" aria-label="Fast-forward" hidden>⏩</button>
+    <button type="button" id="cam-overview" class="cam-btn" title="Whole map">⤢</button>
+    <button type="button" id="cam-recenter" class="cam-btn" title="Back to the ball (R)">◎</button>
+  </div>
+  <div id="netbar" hidden></div>
+  <div id="toast" class="hide"></div>
+  <div id="screens" hidden></div>
+  <div id="loading">
+    <div class="load-title">Smolf</div>
+    <div class="load-bar"><div class="load-fill"></div></div>
+    <div class="load-text">Loading…</div>
+    <div class="load-version"></div>
+  </div>
+  <script type="module" src="game/main.js"></script>
+</body>
+</html>

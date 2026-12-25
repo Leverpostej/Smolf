@@ -1,0 +1,874 @@
+{
+  "version": 1,
+  "basePath": "assets/",
+  "terrain": {
+    "grass": {
+      "file": "terrain/grass.png",
+      "fallbackColor": "#63b546"
+    },
+    "ice": {
+      "file": "terrain/ice.png",
+      "fallbackColor": "#a7d9ef"
+    },
+    "sand": {
+      "file": "terrain/sand.png",
+      "fallbackColor": "#a7a764"
+    },
+    "water": {
+      "file": "terrain/water.png",
+      "fallbackColor": "#3375c5"
+    }
+  },
+  "walls": {
+    "pattern": "walls/stone.png",
+    "fallbackColor": "#888277",
+    "outlineColor": "#2b2a24"
+  },
+  "startZone": {
+    "pattern": "zones/start.png",
+    "borderColor": "#ffffff"
+  },
+  "zones": {
+    "boost": {
+      "file": "zones/boost.png",
+      "fallbackColor": "#ffd84a"
+    },
+    "arrow": {
+      "file": "zones/arrow-E.png",
+      "dirFiles": [
+        "zones/arrow-E.png",
+        "zones/arrow-SE.png",
+        "zones/arrow-S.png",
+        "zones/arrow-SW.png",
+        "zones/arrow-W.png",
+        "zones/arrow-NW.png",
+        "zones/arrow-N.png",
+        "zones/arrow-NE.png"
+      ],
+      "fallbackColor": "#cea531"
+    },
+    "superArrow": {
+      "file": "zones/super-arrow-E.png",
+      "dirFiles": [
+        "zones/super-arrow-E.png",
+        "zones/super-arrow-SE.png",
+        "zones/super-arrow-S.png",
+        "zones/super-arrow-SW.png",
+        "zones/super-arrow-W.png",
+        "zones/super-arrow-NW.png",
+        "zones/super-arrow-N.png",
+        "zones/super-arrow-NE.png"
+      ],
+      "fallbackColor": "#ff7a2a"
+    },
+    "arrowDisabled": {
+      "file": "zones/arrow-off-E.png",
+      "dirFiles": [
+        "zones/arrow-off-E.png",
+        "zones/arrow-off-SE.png",
+        "zones/arrow-off-S.png",
+        "zones/arrow-off-SW.png",
+        "zones/arrow-off-W.png",
+        "zones/arrow-off-NW.png",
+        "zones/arrow-off-N.png",
+        "zones/arrow-off-NE.png"
+      ],
+      "fallbackColor": "#8a8a86"
+    },
+    "superArrowDisabled": {
+      "file": "zones/super-arrow-off-E.png",
+      "dirFiles": [
+        "zones/super-arrow-off-E.png",
+        "zones/super-arrow-off-SE.png",
+        "zones/super-arrow-off-S.png",
+        "zones/super-arrow-off-SW.png",
+        "zones/super-arrow-off-W.png",
+        "zones/super-arrow-off-NW.png",
+        "zones/super-arrow-off-N.png",
+        "zones/super-arrow-off-NE.png"
+      ],
+      "fallbackColor": "#8a8a86"
+    }
+  },
+  "balls": [
+    {
+      "file": "balls/p1.png",
+      "scale": 0.625,
+      "fallbackColor": "#a020f0"
+    },
+    {
+      "file": "balls/p2.png",
+      "scale": 0.625,
+      "fallbackColor": "#f04a2a"
+    }
+  ],
+  "hole": {
+    "file": "hole/hole.png",
+    "scale": 0.8,
+    "fallbackColor": "#10140e",
+    "flagFile": "hole/flag.png",
+    "flagAnchor": [
+      6,
+      60
+    ],
+    "flagScale": 1
+  },
+  "obstacles": {
+    "gnome": {
+      "file": "obstacles/gnome.png",
+      "anchor": [
+        32,
+        88
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#d33a2f",
+      "palette": [
+        "#d33a2f",
+        "#ffffff",
+        "#3c6ed2"
+      ]
+    },
+    "tree": {
+      "file": "obstacles/tree.png",
+      "anchor": [
+        52,
+        168
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#265e2c",
+      "palette": [
+        "#265e2c",
+        "#3f8a36",
+        "#9ad85e"
+      ]
+    },
+    "car": {
+      "file": "obstacles/car.png",
+      "anchor": [
+        92,
+        112
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#a8e22e",
+      "palette": [
+        "#a8e22e",
+        "#d4ff70",
+        "#9ad0f0"
+      ]
+    },
+    "sunflower": {
+      "file": "obstacles/sunflower.png",
+      "anchor": [
+        44,
+        184
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#6cb646",
+      "palette": [
+        "#6cb646",
+        "#f4b81e",
+        "#3f8a36"
+      ]
+    },
+    "cactus": {
+      "file": "obstacles/cactus.png",
+      "anchor": [
+        48,
+        128
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#9ad85e",
+      "palette": [
+        "#9ad85e",
+        "#3f8a36",
+        "#6cb646"
+      ]
+    },
+    "blackcat": {
+      "file": "obstacles/blackcat.png",
+      "anchor": [
+        48,
+        72
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#2e2e3e",
+      "palette": [
+        "#2e2e3e",
+        "#45455a",
+        "#c86a8a"
+      ]
+    },
+    "vizsla": {
+      "file": "obstacles/vizsla.png",
+      "anchor": [
+        62,
+        72
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#c8782e",
+      "palette": [
+        "#c8782e",
+        "#6e3812",
+        "#9a5420"
+      ]
+    },
+    "chair": {
+      "file": "obstacles/chair.png",
+      "anchor": [
+        36,
+        112
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#8a5a2e",
+      "palette": [
+        "#8a5a2e",
+        "#e2aa68",
+        "#c08a4c"
+      ]
+    },
+    "chicken": {
+      "file": "obstacles/chicken.png",
+      "anchor": [
+        32,
+        72
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#eef0f4",
+      "palette": [
+        "#eef0f4",
+        "#c8ccd8",
+        "#ffffff"
+      ]
+    },
+    "cow": {
+      "file": "obstacles/cow.png",
+      "anchor": [
+        76,
+        104
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#f4f2ec",
+      "palette": [
+        "#f4f2ec",
+        "#cfcac0",
+        "#34343e"
+      ]
+    },
+    "sheep": {
+      "file": "obstacles/sheep.png",
+      "anchor": [
+        52,
+        80
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#f6f3ea",
+      "palette": [
+        "#f6f3ea",
+        "#2e2e38",
+        "#d8d2c2"
+      ]
+    },
+    "lamp": {
+      "file": "obstacles/lamp.png",
+      "anchor": [
+        32,
+        168
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#fff2c8",
+      "palette": [
+        "#fff2c8",
+        "#f2dc9c",
+        "#d4b46c"
+      ]
+    },
+    "turtle": {
+      "file": "obstacles/turtle.png",
+      "anchor": [
+        44,
+        52
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#8ccf5a",
+      "palette": [
+        "#8ccf5a",
+        "#3a7a2e",
+        "#d8c27a"
+      ]
+    },
+    "haybale": {
+      "file": "obstacles/haybale.png",
+      "anchor": [
+        60,
+        80
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#e2b84c",
+      "palette": [
+        "#e2b84c",
+        "#f4dc7c",
+        "#b0862c"
+      ]
+    },
+    "duck": {
+      "file": "obstacles/duck.png",
+      "anchor": [
+        32,
+        52
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#a88058",
+      "palette": [
+        "#a88058",
+        "#7a5838",
+        "#d8b890"
+      ]
+    },
+    "candle": {
+      "file": "obstacles/candle.png",
+      "anchor": [
+        20,
+        80
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#f6eedc",
+      "palette": [
+        "#f6eedc",
+        "#d4c6a6",
+        "#ffd23a"
+      ]
+    },
+    "tractor": {
+      "file": "obstacles/tractor.png",
+      "anchor": [
+        88,
+        144
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#2a2a32",
+      "palette": [
+        "#2a2a32",
+        "#9a1e1a",
+        "#d83a2a"
+      ]
+    },
+    "gnomette": {
+      "file": "obstacles/gnomette.png",
+      "anchor": [
+        32,
+        88
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#c8449a",
+      "palette": [
+        "#c8449a",
+        "#ffffff",
+        "#3ab8a6"
+      ]
+    },
+    "snowman": {
+      "file": "obstacles/snowman.png",
+      "anchor": [
+        44,
+        144
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#c4d0e6",
+      "palette": [
+        "#c4d0e6",
+        "#eef4ff",
+        "#2e2e3e"
+      ]
+    },
+    "siamese": {
+      "file": "obstacles/siamese.png",
+      "anchor": [
+        40,
+        84
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#f4e8d2",
+      "palette": [
+        "#f4e8d2",
+        "#d6c4a2",
+        "#5a3a28"
+      ]
+    },
+    "dalmatian": {
+      "file": "obstacles/dalmatian.png",
+      "anchor": [
+        56,
+        84
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#f6f6f2",
+      "palette": [
+        "#f6f6f2",
+        "#cfcfca",
+        "#24242c"
+      ]
+    },
+    "spider": {
+      "file": "obstacles/spider.png",
+      "anchor": [
+        36,
+        48
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#2e2e3e",
+      "palette": [
+        "#2e2e3e",
+        "#22222e",
+        "#45455a"
+      ]
+    },
+    "crane": {
+      "file": "obstacles/crane.png",
+      "anchor": [
+        48,
+        68
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#f2bdd0",
+      "palette": [
+        "#f2bdd0",
+        "#d68aa8",
+        "#ffffff"
+      ]
+    },
+    "fridge": {
+      "file": "obstacles/fridge.png",
+      "anchor": [
+        40,
+        136
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#eef2f8",
+      "palette": [
+        "#eef2f8",
+        "#b8c2d2",
+        "#fafcff"
+      ]
+    },
+    "sofa": {
+      "file": "obstacles/sofa.png",
+      "anchor": [
+        84,
+        88
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#2e9aac",
+      "palette": [
+        "#2e9aac",
+        "#6ad0e0",
+        "#1e6e7c"
+      ]
+    },
+    "robot": {
+      "file": "obstacles/robot.png",
+      "anchor": [
+        44,
+        120
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#b8c0cc",
+      "palette": [
+        "#b8c0cc",
+        "#7a8494",
+        "#4e5666"
+      ]
+    },
+    "bush": {
+      "file": "obstacles/bush.png",
+      "anchor": [
+        52,
+        72
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#3f8a36",
+      "palette": [
+        "#3f8a36",
+        "#6cb646",
+        "#265e2c"
+      ]
+    },
+    "leaves": {
+      "file": "obstacles/leaves.png",
+      "anchor": [
+        56,
+        48
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#c8741e",
+      "palette": [
+        "#c8741e",
+        "#9a4e18",
+        "#f2c840"
+      ]
+    },
+    "capybara": {
+      "file": "obstacles/capybara.png",
+      "anchor": [
+        64,
+        80
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#a8703e",
+      "palette": [
+        "#a8703e",
+        "#7e5028",
+        "#c8925a"
+      ]
+    },
+    "goldring": {
+      "file": "obstacles/goldring.png",
+      "anchor": [
+        36,
+        48
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#ffcc2a",
+      "palette": [
+        "#ffcc2a",
+        "#c88a14",
+        "#fff0a0"
+      ]
+    },
+    "sleuthhat": {
+      "file": "obstacles/sleuthhat.png",
+      "anchor": [
+        36,
+        112
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#c89a5a",
+      "palette": [
+        "#c89a5a",
+        "#9a7038",
+        "#3a3a46"
+      ]
+    },
+    "sleuthscarf": {
+      "file": "obstacles/sleuthscarf.png",
+      "anchor": [
+        36,
+        112
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#7a5aa8",
+      "palette": [
+        "#7a5aa8",
+        "#54407a",
+        "#d83c48"
+      ]
+    },
+    "sleuthcoat": {
+      "file": "obstacles/sleuthcoat.png",
+      "anchor": [
+        40,
+        124
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#d8a838",
+      "palette": [
+        "#d8a838",
+        "#a87a1e",
+        "#3a2418"
+      ]
+    },
+    "wanderer": {
+      "file": "obstacles/wanderer.png",
+      "anchor": [
+        32,
+        92
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#3a7a3a",
+      "palette": [
+        "#3a7a3a",
+        "#255a28",
+        "#4a2a18"
+      ]
+    },
+    "stout": {
+      "file": "obstacles/stout.png",
+      "anchor": [
+        40,
+        92
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#8a5a2a",
+      "palette": [
+        "#8a5a2a",
+        "#5e3a18",
+        "#a86a30"
+      ]
+    },
+    "cavecreature": {
+      "file": "obstacles/cavecreature.png",
+      "anchor": [
+        40,
+        68
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#3e5a50",
+      "palette": [
+        "#3e5a50",
+        "#5e7e70",
+        "#ffe23a"
+      ]
+    },
+    "presents": {
+      "file": "obstacles/presents.png",
+      "anchor": [
+        64,
+        160
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#e0402e",
+      "palette": [
+        "#e0402e",
+        "#6cb646",
+        "#ffffff"
+      ]
+    },
+    "fence": {
+      "file": "obstacles/fence.png",
+      "anchor": [
+        124,
+        88
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#eef0f4",
+      "palette": [
+        "#eef0f4",
+        "#c8ccd8",
+        "#8c94a8"
+      ]
+    },
+    "mushroom": {
+      "file": "obstacles/mushroom.png",
+      "anchor": [
+        32,
+        64
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#ff7a5c",
+      "palette": [
+        "#ff7a5c",
+        "#f4e6c4",
+        "#a82420"
+      ]
+    },
+    "cone": {
+      "file": "obstacles/cone.png",
+      "anchor": [
+        36,
+        100
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#ffb45a",
+      "palette": [
+        "#ffb45a",
+        "#c0601a",
+        "#5a5a68"
+      ]
+    },
+    "pumpkin": {
+      "file": "obstacles/pumpkin.png",
+      "anchor": [
+        50,
+        88
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#f08a1e",
+      "palette": [
+        "#f08a1e",
+        "#c0601a",
+        "#ffb45a"
+      ]
+    },
+    "jackolantern": {
+      "file": "obstacles/jackolantern.png",
+      "anchor": [
+        50,
+        88
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#f08a1e",
+      "palette": [
+        "#f08a1e",
+        "#ffd84a",
+        "#ffb45a"
+      ]
+    },
+    "candycane": {
+      "file": "obstacles/candycane.png",
+      "anchor": [
+        34,
+        152
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#e0402e",
+      "palette": [
+        "#e0402e",
+        "#eef0f4",
+        "#a82420"
+      ]
+    },
+    "reindeer": {
+      "file": "obstacles/reindeer.png",
+      "anchor": [
+        76,
+        156
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#c08a4c",
+      "palette": [
+        "#c08a4c",
+        "#e2aa68",
+        "#f0dcb4"
+      ]
+    },
+    "gingerbread": {
+      "file": "obstacles/gingerbread.png",
+      "anchor": [
+        46,
+        100
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#c8783a",
+      "palette": [
+        "#c8783a",
+        "#9a5426",
+        "#e8a060"
+      ]
+    },
+    "sled": {
+      "file": "obstacles/sled.png",
+      "anchor": [
+        88,
+        60
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#c08a4c",
+      "palette": [
+        "#c08a4c",
+        "#1e1e2a",
+        "#e2aa68"
+      ]
+    },
+    "bench": {
+      "file": "obstacles/bench.png",
+      "anchor": [
+        104,
+        88
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#4c9a3a",
+      "palette": [
+        "#4c9a3a",
+        "#7ac85a",
+        "#1e4a1e"
+      ]
+    },
+    "snail": {
+      "file": "obstacles/snail.png",
+      "anchor": [
+        30,
+        48
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#8aa078",
+      "palette": [
+        "#8aa078",
+        "#c08a4c",
+        "#5a3618"
+      ]
+    },
+    "frog": {
+      "file": "obstacles/frog.png",
+      "anchor": [
+        30,
+        52
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#6cb646",
+      "palette": [
+        "#6cb646",
+        "#d8eaa0",
+        "#3f8a36"
+      ]
+    },
+    "wheelbarrow": {
+      "file": "obstacles/wheelbarrow.png",
+      "anchor": [
+        84,
+        88
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#ff7a5c",
+      "palette": [
+        "#ff7a5c",
+        "#e0402e",
+        "#a82420"
+      ]
+    },
+    "doghouse": {
+      "file": "obstacles/doghouse.png",
+      "anchor": [
+        74,
+        148
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#a82420",
+      "palette": [
+        "#a82420",
+        "#120c16",
+        "#e0402e"
+      ]
+    },
+    "tent": {
+      "file": "obstacles/tent.png",
+      "anchor": [
+        88,
+        132
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#c0601a",
+      "palette": [
+        "#c0601a",
+        "#ffb45a",
+        "#2a1a12"
+      ]
+    },
+    "hedgehog": {
+      "file": "obstacles/hedgehog.png",
+      "anchor": [
+        40,
+        56
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#8a5a2e",
+      "palette": [
+        "#8a5a2e",
+        "#c08a4c",
+        "#f0dcb4"
+      ]
+    },
+    "flamingo": {
+      "file": "obstacles/flamingo.png",
+      "anchor": [
+        34,
+        168
+      ],
+      "scale": 0.5,
+      "fallbackColor": "#f58cb0",
+      "palette": [
+        "#f58cb0",
+        "#d0608a",
+        "#ffc4d6"
+      ]
+    }
+  }
+}

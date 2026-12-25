@@ -1,0 +1,13 @@
+{
+  "map": "test-01",
+  "note": "One shot each from a fixed resting spot (hasLanded = true); `expect` lists events the shot must produce.",
+  "scenarios": [
+    { "name": "across the ice", "start": [250, 250], "shot": [600, 0], "expect": ["terrainChanged", "wallHit"] },
+    { "name": "into the sand", "start": [40, 270], "shot": [500, 0], "expect": ["terrainChanged"] },
+    { "name": "boost into water", "start": [60, 464], "shot": [400, 0], "expect": ["boostTriggered", "waterSplash"] },
+    { "name": "arrow field", "start": [300, 170], "shot": [300, 0], "expect": ["arrowEntered"] },
+    { "name": "super arrow", "start": [600, 272], "shot": [-300, 0], "expect": ["arrowEntered"] },
+    { "name": "water strip", "start": [200, 400], "shot": [500, 0], "expect": ["waterSplash"] },
+    { "name": "putt into the hole", "start": [560, 200], "shot": [0, -200], "expect": ["holeSink"] }
+  ]
+}

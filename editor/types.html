@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smolf obstacle type designer</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="editor.css">
+  <link rel="stylesheet" href="types.css">
+</head>
+<body class="types-page">
+  <header id="topbar">
+    <span class="brand">Smolf <small>obstacle types</small></span>
+    <div class="group">
+      <button type="button" data-act="new" title="New obstacle type">＋ New type</button>
+    </div>
+    <div class="group">
+      <button type="button" data-act="undo" title="Undo (Ctrl+Z)">↶ Undo</button>
+      <button type="button" data-act="redo" title="Redo (Ctrl+Shift+Z)">↷ Redo</button>
+    </div>
+    <div class="group">
+      <button type="button" data-act="export-types" title="Download data/obstacle-types.json">⤓ obstacle-types.json</button>
+      <button type="button" data-act="export-assets" title="Download data/assets.json">⤓ assets.json</button>
+    </div>
+    <span id="changes"></span>
+    <a class="toplink" href="./">Map editor →</a>
+  </header>
+
+  <aside id="type-list">
+    <input type="search" class="search" placeholder="Search types…" aria-label="Search types">
+    <ul></ul>
+  </aside>
+
+  <main id="type-main">
+    <div class="type-tools">
+      <div class="seg modes">
+        <button type="button" data-mode="edit" title="Drag corners and shapes; double-click an edge to add a corner (E)">Edit shapes</button>
+        <button type="button" data-mode="draw" title="Click corners to draw a new shape (D)">Draw shape</button>
+        <button type="button" data-mode="anchor" title="Drag the ground point (A)">Move anchor</button>
+        <button type="button" data-mode="pick" title="Click the sprite to add a smash colour (P)">Pick colours</button>
+      </div>
+      <button type="button" class="btn small" data-act="trace" title="Trace the shapes from the sprite (T)">Auto-trace</button>
+      <button type="button" class="btn small" data-act="fit" title="Fit (0)">Fit</button>
+      <span class="mode-hint"></span>
+    </div>
+    <div id="type-stage"><canvas id="type-view"></canvas><div id="status"></div></div>
+  </main>
+
+  <aside id="type-side"><div class="body"></div></aside>
+
+  <input type="file" id="sprite-file" accept="image/png,image/webp" hidden>
+  <div id="dialog" hidden></div>
+  <script type="module" src="types.js"></script>
+</body>
+</html>
