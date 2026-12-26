@@ -36,4 +36,14 @@ test('a tap just outside the zone edge snaps to the nearest valid spot', () => {
   assert.ok(m.pending.y < y1 && m.pending.y > y0);
 });
 
+test('a finger-sized snap reaches further than the default when the screen is zoomed out', () => {
+  const m = newMatch();
+  const [, , , y1] = m.startBox;
+  const x = Math.round(m.startCenter[0]);
+  m.tap(x, y1 + 40);
+  assert.equal(m.pending, null, '40 px below the edge is too far for the default snap');
+  m.tap(x, y1 + 40, 54);  // the game passes ~28 screen px / zoom (54 world px at a phone's zoom)
+  assert.ok(m.pending && isValidPlacement(m.state, 0, m.pending.x, m.pending.y));
+});
+
 run();

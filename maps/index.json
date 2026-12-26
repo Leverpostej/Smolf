@@ -2,6 +2,8 @@
   "maps": [
     {"id": "test-01", "file": "test-01.json", "name": "Test Lawn"},
     {"id": "test-02", "file": "test-02.json", "name": "Long Garden"},
-    {"id": "zoo-01", "file": "zoo-01.json", "name": "Obstacle Zoo"}
+    {"id": "zoo-01", "file": "zoo-01.json", "name": "Obstacle Zoo"},
+    {"id": "gnome-island", "file": "gnome-island.json", "name": "Gnome Island"},
+    {"id": "the-bridge", "file": "the-bridge.json", "name": "The Bridge"}
   ]
 }

@@ -42,6 +42,7 @@ const params = new URLSearchParams(location.search);
 const NAMES = ['Player 1', 'Player 2']; // hot-seat names; online games use the lobby's names
 const RESULTS_DELAY_S = 1.2;           // let the last sink or smash play out before the results
 const PLACE_MARGIN = 48;               // world px around the start zone while placing
+const TAP_SNAP_CSS = 28;               // screen px a placement tap may miss by (a fingertip), as world px at the current zoom
 
 async function getJson(path) {
   const res = await fetch(path, { cache: 'no-cache' });
@@ -98,7 +99,11 @@ async function main() {
 
   const input = new AimInput(canvas, {
     canAim: () => !!match && match.canAim(),
-    onTap: (sx, sy) => { if (match) { turnRing = false; match.tap(...camera.toWorld(sx, sy)); } },
+    onTap: (sx, sy) => {
+      if (!match) return;
+      turnRing = false;
+      match.tap(...camera.toWorld(sx, sy), Math.min(64, Math.max(24, Math.round(TAP_SNAP_CSS / camera.zoom))));
+    },
     onFire: (aim) => {
       if (!match) return;
       turnRing = false;
@@ -301,13 +306,19 @@ async function main() {
     if (!passed) warnShots();
   }
 
+  // The canvas is sized from the visible window, the same numbers the camera uses. (CSS 100vh is
+  // the height with a phone's address bar hidden, so the picture was stretched and taps missed.)
   function resize() {
     dpr = window.devicePixelRatio || 1;
-    canvas.width = Math.round(window.innerWidth * dpr);
-    canvas.height = Math.round(window.innerHeight * dpr);
-    camera.resize(window.innerWidth, window.innerHeight);
+    const w = window.innerWidth, h = window.innerHeight;
+    canvas.style.width = `${w}px`;
+    canvas.style.height = `${h}px`;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    camera.resize(w, h);
   }
   window.addEventListener('resize', resize);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', resize); // address bar shows or hides
   resize();
 
   let last = null;

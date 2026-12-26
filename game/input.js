@@ -13,7 +13,7 @@ export class AimInput {
   /**
    * canAim(): whether the local player may aim right now.
    * onFire(aim): called with the aimFromDrag() result on a valid release.
-   * onTap(clientX, clientY): a press released inside the dead zone.
+   * onTap(x, y): a press released inside the dead zone, in px inside the element.
    * onPan(dx, dy): drag the view by screen px. onZoom(factor, clientX, clientY).
    * keyTarget: where Space is watched (window in the browser; null in tests).
    */
@@ -35,7 +35,7 @@ export class AimInput {
     element.addEventListener('pointercancel', (e) => this.up(e, false));
     element.addEventListener('wheel', (e) => {
       e.preventDefault();
-      this.onZoom(Math.exp(-e.deltaY * WHEEL_ZOOM), e.clientX, e.clientY);
+      this.onZoom(Math.exp(-e.deltaY * WHEEL_ZOOM), ...this.local(e.clientX, e.clientY));
     }, { passive: false });
     element.addEventListener('auxclick', (e) => e.preventDefault());
     if (keyTarget) {
@@ -52,6 +52,12 @@ export class AimInput {
     if (!this.drag || this.drag.mode !== 'aim') return null;
     const d = this.drag;
     return { drag: d, aim: aimFromDrag(d.sx, d.sy, d.cx, d.cy) };
+  }
+
+  /** Client px -> px inside the element (taps and zoom centres must match the drawn picture). */
+  local(x, y) {
+    const r = this.el.getBoundingClientRect ? this.el.getBoundingClientRect() : null;
+    return r ? [x - r.left, y - r.top] : [x, y];
   }
 
   twoFinger() {
@@ -85,7 +91,7 @@ export class AimInput {
     if (this.gesture && this.pointers.size === 2) {
       const g = this.twoFinger();
       this.onPan(g.cx - this.gesture.cx, g.cy - this.gesture.cy);
-      if (this.gesture.dist > 0 && g.dist > 0) this.onZoom(g.dist / this.gesture.dist, g.cx, g.cy);
+      if (this.gesture.dist > 0 && g.dist > 0) this.onZoom(g.dist / this.gesture.dist, ...this.local(g.cx, g.cy));
       this.gesture = g;
       return;
     }
@@ -105,7 +111,7 @@ export class AimInput {
       this.drag = null;
       if (released && !this.cancelled) {
         const aim = aimFromDrag(d.sx, d.sy, e.clientX, e.clientY);
-        if (!aim && !d.moved) this.onTap(e.clientX, e.clientY);
+        if (!aim && !d.moved) this.onTap(...this.local(e.clientX, e.clientY));
         else if (aim && d.mode === 'aim' && this.canAim()) this.onFire(aim);
       }
     }

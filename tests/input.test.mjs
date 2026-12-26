@@ -104,4 +104,17 @@ test('camera: zoom range, zoom at a point, overview fits the map, recenter resum
   assert.ok(Math.abs(cam.z - 1) < 1e-3 && Math.abs(cam.x - 900) < 1);
 });
 
+test('taps and zoom centres are measured inside the canvas, not from the window corner', () => {
+  const handlers = {};
+  const el = { addEventListener: (t, fn) => { handlers[t] = fn; }, setPointerCapture() {}, getBoundingClientRect: () => ({ left: 5, top: 30 }) };
+  const taps = [], zooms = [];
+  new AimInput(el, { canAim: () => false, keyTarget: null, onFire() {}, onTap: (x, y) => taps.push([x, y]), onZoom: (f, x, y) => zooms.push([x, y]) });
+  const ev = (type, x, y) => handlers[type]({ pointerId: 1, pointerType: 'touch', button: 0, clientX: x, clientY: y, preventDefault() {} });
+  ev('pointerdown', 105, 230);
+  ev('pointerup', 107, 232);
+  assert.deepEqual(taps, [[102, 202]]);
+  handlers.wheel({ deltaY: -100, clientX: 55, clientY: 80, preventDefault() {} });
+  assert.deepEqual(zooms, [[50, 50]]);
+});
+
 run();

@@ -117,9 +117,10 @@ export class Match {
   }
 
   /** A tap at world (wx, wy): moves the ball to be placed. */
-  tap(wx, wy) {
+  /** snap: how far (world px) a tap may miss and still snap onto a valid spot. */
+  tap(wx, wy, snap = SNAP_PX) {
     if (this.paused || !this.placing() || !this.myTurn()) return;
-    const spot = this.nearestPlacement(Math.round(wx), Math.round(wy));
+    const spot = this.nearestPlacement(Math.round(wx), Math.round(wy), snap);
     if (spot) this.pending = { x: spot[0], y: spot[1], valid: true }; // a tap that misses the zone does nothing
   }
 
@@ -127,10 +128,10 @@ export class Match {
    * The valid placement closest to (x, y): the spot itself, else the nearest one within
    * SNAP_PX (a tap at the zone's edge, or where the ball would touch a wall). Null if none.
    */
-  nearestPlacement(x, y) {
+  nearestPlacement(x, y, snap = SNAP_PX) {
     const ok = (px, py) => isValidPlacement(this.state, this.state.turn, px, py);
     if (ok(x, y)) return [x, y];
-    for (let r = 1; r <= SNAP_PX; r++) {
+    for (let r = 1; r <= snap; r++) {
       let best = null, bestD = Infinity;
       for (let dy = -r; dy <= r; dy++) {
         for (let dx = -r; dx <= r; dx++) {
