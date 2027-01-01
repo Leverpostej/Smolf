@@ -81,8 +81,8 @@ test('a hard shot smashes a gnome and still bounces off it, slower', () => {
   assert.ok(Math.hypot(...after) < Math.hypot(...before), 'reduced speed');
 });
 
-test('with the current values every obstacle type smashes on one slow tap and bounces at 0.5', () => {
-  for (const [name, t] of Object.entries(REAL_TYPES.types)) assert.deepEqual([t.health, t.restitution], [0.1, 0.5], name);
+test('with the current values every obstacle type smashes on one slow tap and bounces at 0.7', () => {
+  for (const [name, t] of Object.entries(REAL_TYPES.types)) assert.deepEqual([t.health, t.restitution], [0.1, 0.7], name);
   const { state } = shoot([ob(1, 'gnome', 320, 320)], [320, 360], [0, -90]); // arrives at about 50 px/s
   assert.equal(ofType(state, 'obstacleHit').length, 1);
   assert.equal(ofType(state, 'obstacleSmashed').length, 1, 'one tap smashes it');
@@ -124,7 +124,7 @@ test('two obstacles hit in the same step resolve in id order, whatever the map o
 });
 
 test('chain: a ball smashes a gnome, bounces off it and hits a tree', () => {
-  const state = createState(makeMap({ obstacles: [ob(1, 'gnome', 320, 320), ob(2, 'tree', 420, 378)] }), 0);
+  const state = createState(makeMap({ obstacles: [ob(1, 'gnome', 320, 320), ob(2, 'tree', 420, 420)] }), 0);
   putBall(state, 0, 230, 420);
   fireShot(state, 0, 600, -600);
   runShot(state);

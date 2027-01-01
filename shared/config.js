@@ -25,7 +25,7 @@ export const CONFIG = {
   // surfaces: each substep v = v * (1 - damping * h), then speed -= rolling * h
   TERRAIN: {
     grass: { id: 0, damping: 0.8,  rolling: 30 },
-    ice:   { id: 1, damping: 0.12, rolling: 4 },
+    ice:   { id: 1, damping: 0.3,  rolling: 12 }, // was 0.12 / 4 (slid ~7x as far as grass; now ~2.6x), 2027-01-01
     sand:  { id: 2, damping: 6.0,  rolling: 220 },
     water: { id: 3, hazard: true },
   },

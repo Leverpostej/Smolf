@@ -6,7 +6,7 @@ import { convexProblem } from '../shared/map/geometry.js';
 
 const clone = (v) => JSON.parse(JSON.stringify(v));
 export const MAX_PALETTE = 5;
-export const DEFAULT_TYPE = { health: 0.1, restitution: 0.5 };
+export const DEFAULT_TYPE = { health: 0.1, restitution: 0.7 };
 
 export class TypeModel {
   constructor(typesFile, manifest) {

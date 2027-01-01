@@ -23,7 +23,7 @@ const PLAT_AFTER_S = 0.5; // after the last star, the platinum reveal
  * Results stars: earned stars pop in one by one; on a perfect clear all three then turn
  * platinum and reveal() runs (the title changes with it).
  */
-function animatedStars(stars, platinum, reveal) {
+function animatedStars(stars, platinum, reveal, sound) {
   const row = el('div', 'stars big');
   const els = [];
   for (let i = 0; i < 3; i++) {
@@ -31,7 +31,9 @@ function animatedStars(stars, platinum, reveal) {
     s.style.animationDelay = `${REDUCED_MOTION ? 0 : 0.25 + i * STAR_GAP_S}s`;
     row.append(s);
     els.push(s);
+    if (i < stars && sound) setTimeout(() => sound.star(i), (REDUCED_MOTION ? 0.1 * i : 0.25 + i * STAR_GAP_S) * 1000);
   }
+  if (stars === 0 && sound) setTimeout(() => sound.noStars(), REDUCED_MOTION ? 0 : 500);
   if (platinum) {
     const at = REDUCED_MOTION ? 0 : (0.25 + 2 * STAR_GAP_S + PLAT_AFTER_S) * 1000;
     setTimeout(() => {
@@ -41,14 +43,17 @@ function animatedStars(stars, platinum, reveal) {
         s.classList.add('plat', 'shine');
       });
       reveal();
+      if (sound) sound.platinum();
     }, at);
   }
   return row;
 }
 
 export class Screens {
-  constructor(root) {
+  /** sound: { star(i), platinum(), noStars() } for the results screen (the audio manager), or null. */
+  constructor(root, sound = null) {
     this.root = root;
+    this.sound = sound;
   }
 
   clear() {
@@ -161,7 +166,7 @@ export class Screens {
     const title = r.stars === 3 ? 'Smashing!' : r.stars > 0 ? 'Map complete' : 'Out of shots';
     const head = el('h2', 'result-title', title);
     const reveal = () => { head.textContent = 'PLATINUM! Perfect clear'; head.classList.add('plat'); };
-    p.append(el('div', 'map-name', mapName), head, animatedStars(r.stars, r.gold, reveal));
+    p.append(el('div', 'map-name', mapName), head, animatedStars(r.stars, r.gold, reveal, this.sound));
     const lines = el('div', 'result-lines');
     lines.append(
       el('div', '', `Smashed ${r.smashed}/${r.total} (${r.smashPct}%)`),

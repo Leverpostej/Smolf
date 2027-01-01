@@ -6,6 +6,7 @@
 // in-memory network shared by same-page frames (two game iframes in one test page); ?testmap=1
 // plays the map editor's draft (game/testmap.js).
 import { BallRoll } from './ballroll.js';
+import { ViewMode } from './viewmode.js';
 import { loadMap } from '../shared/map/loader.js';
 import { loadAssets } from '../shared/render/assets.js';
 import { GroundChunks } from '../shared/render/terrain.js';
@@ -76,7 +77,11 @@ async function main() {
   });
   loading.hidden = true;
   const typesHash = mapHash(types); // online: both players must have the same obstacle types
-  const audio = new AudioManager(types, { muted: save.getSettings().muted === true });
+  const audio = new AudioManager(types, {
+    muted: save.getSettings().muted === true, manifest,
+    ballSpeed: (p) => { const b = match && match.state.balls[p]; return b ? Math.hypot(b.vx, b.vy) : 0; },
+  });
+  screens.sound = audio; // results stars
   const showMute = () => { muteBtn.textContent = audio.muted ? '🔇' : '🔊'; };
   showMute();
   const toggleMute = () => { audio.setMuted(!audio.muted); save.setSetting('muted', audio.muted); showMute(); };
@@ -102,14 +107,14 @@ async function main() {
     onTap: (sx, sy) => {
       if (!match) return;
       turnRing = false;
-      match.tap(...camera.toWorld(sx, sy), Math.min(64, Math.max(24, Math.round(TAP_SNAP_CSS / camera.zoom))));
+      if (match.tap(...camera.toWorld(sx, sy), Math.min(64, Math.max(24, Math.round(TAP_SNAP_CSS / camera.zoom))))) audio.placed();
     },
     onFire: (aim) => {
       if (!match) return;
       turnRing = false;
       const shot = match.fire(aim);
       if (shot && online && online.session) online.session.localShot(shot);
-      camera.free = false;
+      view.shot();
     },
     onAimStart: () => { turnRing = false; },
     onPan: (dx, dy) => { if (match) camera.panBy(dx, dy); },
@@ -121,12 +126,7 @@ async function main() {
     match.startBox[3] - match.startBox[1] + 2 * PLACE_MARGIN));
   /** Back to following the play: the start zone while placing, else the active ball. */
   const recenter = () => camera.recenter(match && match.placing() ? placeZoom() : 1);
-  document.getElementById('cam-recenter').addEventListener('click', recenter);
-  document.getElementById('cam-overview').addEventListener('click', () => overview());
-  const overview = () => {
-    if (camera.free && Math.abs(camera.targetZ - camera.fitZoom()) < 1e-6) recenter();
-    else camera.overview();
-  };
+  const view = new ViewMode(camera, document.getElementById('cam-view'), recenter); // follow / whole map
   /** Fast-forward the running shot (only the steps per frame change). Off again at the shot's end. */
   const toggleFast = () => {
     if (!match || !match.state.shotActive) return;
@@ -154,8 +154,8 @@ async function main() {
       else if (match && document.querySelector('.panel.pause')) { match.paused = false; screens.clear(); }
     } else if (k === 'm') toggleMute();
     else if (!inGame()) return;
-    else if (k === 'r') recenter();
-    else if (k === 'o') overview();
+    else if (k === 'r') view.back();
+    else if (k === 'o') view.toggle();
     else if (k === 'f') toggleFast();
   });
 
@@ -179,7 +179,7 @@ async function main() {
     match.paused = true;
     screens.passDevice(
       { name: match.names[s.turn], color: colors[s.turn], final: s.finalShot !== null, firstTurn },
-      () => { match.paused = false; screens.clear(); recenter(); then(); },
+      () => { match.paused = false; screens.clear(); view.settle(); then(); },
       (on) => save.setSetting('passBanner', on),
     );
     return true;
@@ -218,10 +218,11 @@ async function main() {
     camera.resize(window.innerWidth, window.innerHeight);
     camera.free = false;
     camera.jumpTo(match.startCenter[0], match.startCenter[1], placeZoom());
+    view.reset();
     hud.start(match, colors);
     camButtons.hidden = false;
     sysButtons.hidden = false;
-    turnRing = true;
+    turnRing = true; if (match.myTurn()) audio.turn();
     maybePass(true);
     return match;
   }
@@ -300,8 +301,8 @@ async function main() {
   /** Next turn: ease to the active ball (or the start zone) and pass the device if it changed hands. */
   function startTurn() {
     turnStartPending = false;
-    turnRing = true;
-    recenter();
+    turnRing = true; if (match.myTurn()) audio.turn();
+    view.settle();
     const passed = match.state.turn !== match.state.shooter && maybePass(false, warnShots);
     if (!passed) warnShots();
   }
@@ -316,6 +317,7 @@ async function main() {
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
     camera.resize(w, h);
+    view.resized();
   }
   window.addEventListener('resize', resize);
   if (window.visualViewport) window.visualViewport.addEventListener('resize', resize); // address bar shows or hides
@@ -356,6 +358,7 @@ async function main() {
       const ringAt = turnRing && origin && match.myTurn() && !s.shotActive && !s.ended && !match.paused && !match.busy() ? origin : null;
       const target = match.cameraTarget(alpha, [camera.x, camera.y]);
       if (match.placing() && !camera.free) camera.targetZ = placeZoom();
+      view.refresh();
       camera.follow(target[0], target[1], Math.min(seconds, 0.1));
       hud.update(match);
       fastBtn.hidden = !match.state.shotActive;
@@ -377,7 +380,7 @@ async function main() {
   }
   if (params.get('test') === '1') {
     // hook for scripted browser checks: read-only access to the camera and the running match
-    window.smolfTest = { camera, debug, input, screens, hud, get match() { return match; }, get online() { return online; } };
+    window.smolfTest = { camera, debug, input, screens, hud, audio, get match() { return match; }, get online() { return online; } };
   }
   // heartbeats keep going while the tab is hidden (frames stop; timers slow to about 1/s)
   setInterval(() => { if (online && online.session) online.session.tick(); }, 500);

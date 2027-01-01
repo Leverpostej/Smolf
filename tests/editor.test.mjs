@@ -418,7 +418,7 @@ test('new types: name rules, defaults, concave shapes reported, palette from the
   assert.match(m.create('cow', { shapes: [] }), /already/);
   assert.equal(m.create('stool', { label: 'Stool', file: 'obstacles/stool.png', anchor: [40, 30], shapes: [[[0, 0], [10, 0], [10, -10]]] }), null);
   const t = JSON.parse(m.exportTypes()).types.stool;
-  assert.deepEqual([t.label, t.health, t.restitution, t.hitSound], ['Stool', 0.1, 0.5, null]);
+  assert.deepEqual([t.label, t.health, t.restitution, t.hitSound], ['Stool', 0.1, 0.7, null]);
   assert.equal(JSON.parse(m.exportAssets()).obstacles.stool.file, 'obstacles/stool.png');
   assert.equal(m.isNew('stool'), true);
   m.type('stool').shapes.push([[0, 0], [10, 0], [5, -5], [10, -10], [0, -10]]);

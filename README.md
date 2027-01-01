@@ -74,10 +74,10 @@ one page with no network, for tests.
 | Cancel a shot | drag back into the middle and release | same |
 | Look around | two-finger drag, or one finger when it is not your turn | middle-drag, or hold Space and drag |
 | Zoom | pinch | mouse wheel |
-| Back to the ball / whole map | ◎ / ⤢ buttons | R / O |
+| Whole map for the rest of the match, or back to following the ball (one button; it shows ◎ when pressing returns to the ball) | ⤢ / ◎ button | O (R: back to the ball) |
 | Fast-forward the running shot (x3, this shot only) | ⏩ button | F |
 | Menu (pause in hot-seat, restart, leave) | ☰ button | Esc |
-| Sound on / off (no sounds yet: the hooks are ready) | 🔊 button | M |
+| Sound on / off | 🔊 button | M |
 | Debug overlay / footprints over sprites | | D / C |
 
 The version (game/version.js) shows on the loading screen and under the menu.
@@ -129,6 +129,14 @@ Checked so far (2026-12-21): `tests/browser.html` passes in Chrome 159 and Edge 
 sprite tools outside this repo (`Downloads/Dinky_Tiny_Golf_Free/tools`: `make_sprites.py`, then
 `export_assets.py`), copied in with the ball cropped to its 8 px frame and the hole to its oval.
 Missing art never breaks the game: every entry falls back to a flat color or shape.
+
+## Sound
+
+Sound files live in `assets/audio/` and are named in the `sounds` section of `data/assets.json`. Leading silence is skipped and loudness levelled automatically, so a raw recording works as it is.
+
+- **Replace a sound:** overwrite the file, or point its entry at a new file.
+- **Give an obstacle its own smash sound:** add the file to `assets/audio/`, add an entry to `sounds` (for example `"gnome-smash": "audio/gnome_smash.m4a"`), and set `"smashSound": "gnome-smash"` on the type in `data/obstacle-types.json`. Types without one play the generic `smash`. `hitSound` works the same way, for hits that don't smash.
+- **Regenerate the made-up sounds** (wind, zap, sand, maracas): `python3 tools/make_sounds.py`.
 
 ## Credits
 

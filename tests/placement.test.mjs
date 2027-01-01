@@ -12,8 +12,9 @@ const newMatch = () => new Match({ rt, assets: { obstacles: {} }, firstShooter: 
 test('a tap inside the start zone puts the ball there', () => {
   const m = newMatch();
   const [x, y] = m.startCenter.map(Math.round);
-  m.tap(x, y);
+  assert.equal(m.tap(x, y), true, 'tap reports the ball was put down (the place sound plays)');
   assert.deepEqual([m.pending.x, m.pending.y], [x, y]);
+  assert.equal(m.tap(rt.tilesW * 8, rt.tilesH * 8), false, 'a miss reports nothing');
 });
 
 test('a tap far outside the start zone does nothing, and keeps an earlier placement', () => {

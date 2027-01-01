@@ -870,5 +870,21 @@
         "#ffc4d6"
       ]
     }
+  },
+  "sounds": {
+    "shoot": "audio/ball_shoot.m4a",
+    "bounce": "audio/ball_wall_bounce.m4a",
+    "place": "audio/ball_placed.m4a",
+    "water": "audio/ball_in_water.m4a",
+    "hole": "audio/ball_hole.m4a",
+    "smash": "audio/generic_smash.m4a",
+    "wind": "audio/wind.wav",
+    "zap": "audio/zap.wav",
+    "sand": "audio/sand.wav",
+    "star": "audio/maracas.wav",
+    "platinum": "audio/maracas_roll.wav",
+    "ping": "audio/ping.wav",
+    "noStars": "audio/maracas_sad.wav",
+    "gnome-smash": "audio/gnome.m4a"
   }
 }

@@ -25,7 +25,7 @@ Stage prompts (game, editor) and extras live in [docs/STAGES.md](docs/STAGES.md)
 
 ```
 index.html               game entry
-game/                    game-only code: input, camera, hud, lobby, net, audio stub, save
+game/                    game-only code: input, camera, hud, lobby, net, audio, save
 shared/                  used by BOTH game and editor
   config.js              every tunable number
   sim/                   pure physics and rules (no DOM, no trig, no randomness)
@@ -95,7 +95,7 @@ export const CONFIG = {
   // surfaces: each substep v = v * (1 - damping * h), then speed -= rolling * h
   TERRAIN: {
     grass: { id: 0, damping: 0.8,  rolling: 30 },   // was 1.1 / 40; the ball keeps rolling longer (2026-12-23)
-    ice:   { id: 1, damping: 0.12, rolling: 4 },
+    ice:   { id: 1, damping: 0.3,  rolling: 12 },   // 0.12 / 4 until 2027-01-01 (slid too far)
     sand:  { id: 2, damping: 6.0,  rolling: 220 },
     water: { id: 3, hazard: true },
   },
@@ -227,7 +227,7 @@ The sim appends events to state.events. The game drains the queue each frame and
 - arrowDisabled (cell)
 - shotEnded, finalShotGranted (player), mapEnded (result)
 
-Sound is off in v1 but wired from day one. game/audio.js subscribes to the events, and in v1 every handler is an empty stub. Each obstacle type has hitSound and smashSound, both null for now. Later you add files and set the names, and the manager plays them with volume scaled by the event speed. No sound call may ever appear inside shared/sim/.
+Sound (added 2027-01-01): game/audio.js plays the events with the Web Audio API. Sounds are named in data/assets.json `sounds` (name -> file under basePath); a sound that is missing or cannot be decoded stays silent. On load each clip's leading silence is skipped and its level evened out (its loudest 100 ms brought to the same RMS, never past clipping), so recordings need no trimming; per-sound volumes are in SOUND_VOLUME in game/audio.js, with the made-up sounds lower because hiss and high tones sound louder to the ear. shotFired plays `shoot` (the recording is a 100% shot; softer shots are quieter, a little higher and low-pass filtered), wallHit, ballHit and a non-fatal obstacleHit play `bounce` scaled by impact speed (touches under 25 px/s are silent), obstacleSmashed plays the type's smashSound or else the generic `smash`, `place` plays when the local player's tap puts the ball in the start zone (not on ballPlaced, which the sim emits only at the shot), waterSplash `water`, holeSink `hole`, boostTriggered `zap`, arrowEntered `wind` (one gust per 0.35 s; a super arrow is louder and deeper), and terrainChanged into sand plays `sand` when the ball is faster than 60 px/s. At each turn start that is the local player's (every turn in hot-seat), a subtle `ping` plays. The results screen plays `star` (maracas, rising per star) as each star pops and `platinum` (a maracas roll) on the platinum reveal, or `noStars` (three tired maracas shakes) when no star was earned. Obstacle types' hitSound and smashSound name entries of `sounds`. tools/make_sounds.py generates wind, zap, sand and the maracas. No sound call may ever appear inside shared/sim/.
 
 Visual effects use the same events. Rendering code may use Math.random.
 
@@ -314,7 +314,7 @@ Validation. `validateMap(map, types)` returns `{ errors, warnings }` and is used
 ```
 
 - Shapes are convex polygons, clockwise on screen, in local px relative to the ground anchor (the point on the ground where the sprite stands). Use the footprint at the base: a tree's trunk bounces the ball and its branches are only art. A concave object uses several shapes.
-- health and restitution drive the damage rule in 1.5. For now (user's choice, 2026-12-24) every type uses health 0.1 and restitution 0.5: every obstacle bounces the same and smashes on its first hit. The generator keeps the earlier per-type values for later tuning. Intent: gnomes and cats die to a light tap, trees need a hard hit or two, cars need a hard hit or several. Sharp corners are encouraged, because they make bank shots interesting.
+- health and restitution drive the damage rule in 1.5. For now (user's choice, 2026-12-24) every type uses health 0.1 and restitution 0.7 (0.5 until 2027-01-01): every obstacle bounces the same and smashes on its first hit. The generator keeps the earlier per-type values for later tuning. Intent: gnomes and cats die to a light tap, trees need a hard hit or two, cars need a hard hit or several. Sharp corners are encouraged, because they make bank shots interesting.
 - Art is not stored here. The sprite, anchor and scale live in the asset manifest under the same type name.
 
 ## 1.15 Asset manifest (data/assets.json)
@@ -369,6 +369,8 @@ Smolf's manifest additions (decided 2026-12-21; all optional, so the pack's exam
 
 - Draw order: background color, terrain, start zone, zones, walls, hole, then everything y-sorted together (obstacles, balls and the flag, sorted by ground y), then particles, then the HUD.
 - Terrain is pre-rendered into cached 512 px chunks, and only visible chunks are drawn. (Smolf renders every chunk behind the loading screen when a map starts, at 1 canvas px per world px, which keeps every pack pixel; chunks overlap by 2 px so no seams show. Zones, walls and the hole are drawn per frame on top, culled to the view, so disabled arrows can change art.) Physics uses whole tiles. The visible edge between terrains is smoothed from the same grid (marching squares, filling the shape with the terrain texture) and never strays more than half a tile from the physics boundary. (Smolf: grass is the base fill, then ice, sand and water in that order, each drawn with a mask that also includes the layers after it, so two non-grass terrains never leave a grass gap; corners are cut at edge midpoints and saddles stay split. tests/render.test.mjs checks the half-tile bound on random maps.)
+- Ground variety (2027-01-01, shared/render/variation.js, drawn into the chunks, so game and editor match): soft light and shade patches from value noise, dithered on the art's 2 px grid with a 4x4 Bayer pattern, and sparse art-pixel details per terrain (grass tufts and flowers, sand pebbles and ripples, ice sparkles and cracks, water glints), only in tiles whose four neighbours are the same terrain. Placement comes from a hash of the tile position, so a map always looks the same. `"groundVariation": false` in data/assets.json turns it off.
+- Camera button (2027-01-01): one button toggles whole-map mode, which then stays for the rest of the match (turn starts, shots and closing an overlay return to the whole map), or returns to following the ball. It shows ◎ when pressing returns to the ball (in whole-map mode, or after the player dragged the view away), else ⤢. Keys: O toggles, R returns to the ball.
 - Walls are drawn by filling each polygon with the repeating wall pattern, plus a darker outline.
 - The start zone is a checkered patch with a white border.
 - Debug overlay (key D): collision polygons in red, tile grid, zone cells, ball radius, current state hash, and a live event log.
@@ -393,7 +395,7 @@ You are helping me build Smolf (design-pack working title: Co-op Smash Golf): a 
 - Online: two players, peer-to-peer over WebRTC, matched through a first-come queue (no codes, decided 2026-12-24), behind a transport interface. Both clients simulate from shot inputs (lockstep) and compare state hashes after every shot.
 - Art comes from me through the asset manifest, with fallbacks for everything. Effects: a particle burst on smash and a white flash on a non-fatal hit. No damaged sprites. No sound in v1, but the event hooks are ready.
 
-**Not in v1:** accounts, matchmaking, campaigns, a level-select UI beyond a stub, explosives, bumpers, portals, spectators, chat, sound.
+**Not in v1:** accounts, matchmaking, campaigns, a level-select UI beyond a stub, explosives, bumpers, portals, spectators, chat. (Sound was added after v1, 2027-01-01.)
 
 ## Online play (Stage 6, as built; decided 2026-12-21)
 
@@ -408,7 +410,7 @@ You are helping me build Smolf (design-pack working title: Co-op Smash Golf): a 
 
 ## Polish (Stage 7, as built; decided 2026-12-21)
 
-- game/audio.js subscribes to every sim event (tests/audio.test.mjs keeps its list equal to what the sim emits). Every handler is a stub; obstacle hitSound and smashSound are played with a volume scaled by impact speed once they name files. The mute button (M) is saved in settings and does nothing audible yet.
+- game/audio.js subscribes to every sim event (tests/audio.test.mjs keeps its list equal to what the sim emits). Sounds are described in 1.11. The mute button (M) is saved in settings.
 - Fast-forward (F or ⏩) sets FixedLoop.speed to 3 for the running shot only: three times as many whole steps per frame, never different steps. tests/audio.test.mjs and tests/browser.html check that hashes are unchanged.
 - Effects: a combo pops up at a shot's end when it smashed two or more ("3 smashed in one shot!"), with x2, x3 floating over each extra smash. There is dust on hard obstacle hits, a gold ring and sparkles on a sink, sparks on ball and hard wall hits, a ring on boosts, and a grey ring and puff when an arrow switches off. Screen shake is skipped when the system asks for reduced motion.
 - Menus (2026-12-24): the main menu has your name, Offline, Online (Host, Join) and Settings. Offline and Host open map selection, which shows each map's saved stars, best shots and plays. Settings has sound, export and import save, Reset all data (tap twice; keeps the device's online id) and the art credit.

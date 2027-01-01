@@ -4,6 +4,7 @@
 
 import { CONFIG } from '../config.js';
 import { smoothPolygons, layerMask, LAYER_ORDER, BASE_TERRAIN } from './smooth.js';
+import { drawVariation } from './variation.js';
 
 export const CHUNK = 512;      // world px per chunk side
 const CHUNK_RES = 1;           // canvas px per world px (art is 2 world px per pack pixel)
@@ -93,6 +94,7 @@ export function drawGround(ctx, map, bundle, x0, y0, x1, y1) {
   LAYER_ORDER.forEach((name, k) => {
     fillPolys(ctx, smoothPolygons(map, layerMask(map, k), x0, y0, x1, y1), terrainStyle(ctx, bundle, name));
   });
+  if (bundle.manifest.groundVariation !== false) drawVariation(ctx, map, x0, y0, x1, y1);
   drawStartZone(ctx, map, bundle, x0, y0, x1, y1);
 }
 

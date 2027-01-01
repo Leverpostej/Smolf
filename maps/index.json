@@ -4,6 +4,8 @@
     {"id": "test-02", "file": "test-02.json", "name": "Long Garden"},
     {"id": "zoo-01", "file": "zoo-01.json", "name": "Obstacle Zoo"},
     {"id": "gnome-island", "file": "gnome-island.json", "name": "Gnome Island"},
-    {"id": "the-bridge", "file": "the-bridge.json", "name": "The Bridge"}
+    {"id": "the-bridge", "file": "the-bridge.json", "name": "The Bridge"},
+    {"id": "wall-spiral", "file": "wall-spiral.json", "name": "Wall Spiral"},
+    {"id": "wind-plop", "file": "wind-plop.json", "name": "Wind Plop"}
   ]
 }
