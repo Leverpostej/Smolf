@@ -165,7 +165,7 @@ export class Screens {
     const p = el('div', 'panel results');
     const title = r.stars === 3 ? 'Smashing!' : r.stars > 0 ? 'Map complete' : 'Out of shots';
     const head = el('h2', 'result-title', title);
-    const reveal = () => { head.textContent = 'PLATINUM! Perfect clear'; head.classList.add('plat'); };
+    const reveal = () => { head.textContent = 'Perfect!'; head.classList.add('plat'); };
     p.append(el('div', 'map-name', mapName), head, animatedStars(r.stars, r.gold, reveal, this.sound));
     const lines = el('div', 'result-lines');
     lines.append(

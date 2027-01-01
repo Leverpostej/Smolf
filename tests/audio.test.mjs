@@ -140,4 +140,14 @@ test('a clip\'s leading silence is skipped and its level evened out', () => {
   assert.ok(Math.abs(clipTrim([early], rate).gain * 0.2 - 0.13) < 1e-6, 'a clip that starts at once is measured the same');
 });
 
+test('a ball hitting the other ball sounds like the wall bounce; stars climb do, re, mi', () => {
+  const { a, calls } = recorder();
+  a.handle({ type: 'wallHit', x: 0, y: 0, speed: 400 });
+  a.handle({ type: 'ballHit', x: 0, y: 0, speed: 400 });
+  assert.deepEqual(calls.map((c) => [c.name, c.rate, c.volume]), [['bounce', impactSound(400).rate, calls[0].volume], ['bounce', impactSound(400).rate, calls[0].volume]]);
+  calls.length = 0;
+  a.star(0); a.star(1); a.star(2);
+  assert.deepEqual(calls.map((c) => c.rate), [1, 9 / 8, 5 / 4]);
+});
+
 run();

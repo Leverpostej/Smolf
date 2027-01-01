@@ -56,7 +56,7 @@ export function checkHoleCapture(state, p) {
   const b = state.balls[p];
   const s = speedOf(b);
   if (s >= CONFIG.HOLE_MAX_CAPTURE_SPEED) return false;
-  const limit = CONFIG.HOLE_RADIUS * (1 - s / CONFIG.HOLE_MAX_CAPTURE_SPEED);
+  const limit = CONFIG.HOLE_CAPTURE_RADIUS * (1 - s / CONFIG.HOLE_MAX_CAPTURE_SPEED);
   const holes = state.map.holes;
   for (let i = 0; i < holes.length; i++) {
     const dx = holes[i].x - b.x, dy = holes[i].y - b.y;

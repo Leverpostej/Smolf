@@ -881,8 +881,8 @@
     "wind": "audio/wind.wav",
     "zap": "audio/zap.wav",
     "sand": "audio/sand.wav",
-    "star": "audio/maracas.wav",
-    "platinum": "audio/maracas_roll.wav",
+    "star": "audio/star_note.wav",
+    "platinum": "audio/platinum_chime.wav",
     "ping": "audio/ping.wav",
     "noStars": "audio/maracas_sad.wav",
     "gnome-smash": "audio/gnome.m4a"

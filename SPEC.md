@@ -107,10 +107,11 @@ export const CONFIG = {
   ARROW:       { accel: 220,  disableEntries: 3, disableWindowS: 4 },
   SUPER_ARROW: { accel: 1200, disableEntries: 3, disableWindowS: 4 },
   // hole
-  HOLE_RADIUS: 16,
-  HOLE_MAX_CAPTURE_SPEED: 420,
-  HOLE_PULL_RADIUS: 30,
-  HOLE_PULL_ACCEL: 400,
+  HOLE_RADIUS: 16,             // the drawn hole
+  HOLE_CAPTURE_RADIUS: 20,     // 2027-01-01: the hole was too hard to sink (was HOLE_RADIUS, 420, 30, 400)
+  HOLE_MAX_CAPTURE_SPEED: 700,
+  HOLE_PULL_RADIUS: 48,
+  HOLE_PULL_ACCEL: 900,
   // obstacles
   DAMAGE_PER_SPEED: 0.1,
   // shot end
@@ -161,7 +162,7 @@ Settle bookkeeping (section 1.9) runs once per full step.
 
 - Let d be the distance from the ball center to the hole center and s the ball speed.
 - Pull: if d < HOLE_PULL_RADIUS, add acceleration toward the hole center of HOLE_PULL_ACCEL * (1 - d / HOLE_PULL_RADIUS).
-- Capture: the ball sinks if s < HOLE_MAX_CAPTURE_SPEED and d < HOLE_RADIUS * (1 - s / HOLE_MAX_CAPTURE_SPEED). A slow ball sinks anywhere inside the rim. A faster ball must pass near the exact center. A ball faster than the max always skips over.
+- Capture: the ball sinks if s < HOLE_MAX_CAPTURE_SPEED and d < HOLE_CAPTURE_RADIUS * (1 - s / HOLE_MAX_CAPTURE_SPEED). A slow ball sinks anywhere inside the rim. A faster ball must pass near the exact center. A ball faster than the max always skips over.
 - A sunk ball leaves the sim and emits holeSink. The hole never blocks and has no collision, so both balls can sink in the same hole.
 - Several holes (format 2): every hole within reach pulls, in map order, and the summed pull is applied; capture tests the holes in map order and the first that catches the ball takes it. holeSink carries the hole's index.
 
@@ -227,7 +228,7 @@ The sim appends events to state.events. The game drains the queue each frame and
 - arrowDisabled (cell)
 - shotEnded, finalShotGranted (player), mapEnded (result)
 
-Sound (added 2027-01-01): game/audio.js plays the events with the Web Audio API. Sounds are named in data/assets.json `sounds` (name -> file under basePath); a sound that is missing or cannot be decoded stays silent. On load each clip's leading silence is skipped and its level evened out (its loudest 100 ms brought to the same RMS, never past clipping), so recordings need no trimming; per-sound volumes are in SOUND_VOLUME in game/audio.js, with the made-up sounds lower because hiss and high tones sound louder to the ear. shotFired plays `shoot` (the recording is a 100% shot; softer shots are quieter, a little higher and low-pass filtered), wallHit, ballHit and a non-fatal obstacleHit play `bounce` scaled by impact speed (touches under 25 px/s are silent), obstacleSmashed plays the type's smashSound or else the generic `smash`, `place` plays when the local player's tap puts the ball in the start zone (not on ballPlaced, which the sim emits only at the shot), waterSplash `water`, holeSink `hole`, boostTriggered `zap`, arrowEntered `wind` (one gust per 0.35 s; a super arrow is louder and deeper), and terrainChanged into sand plays `sand` when the ball is faster than 60 px/s. At each turn start that is the local player's (every turn in hot-seat), a subtle `ping` plays. The results screen plays `star` (maracas, rising per star) as each star pops and `platinum` (a maracas roll) on the platinum reveal, or `noStars` (three tired maracas shakes) when no star was earned. Obstacle types' hitSound and smashSound name entries of `sounds`. tools/make_sounds.py generates wind, zap, sand and the maracas. No sound call may ever appear inside shared/sim/.
+Sound (added 2027-01-01): game/audio.js plays the events with the Web Audio API. Sounds are named in data/assets.json `sounds` (name -> file under basePath); a sound that is missing or cannot be decoded stays silent. On load each clip's leading silence is skipped and its level evened out (its loudest 100 ms brought to the same RMS, never past clipping), so recordings need no trimming; per-sound volumes are in SOUND_VOLUME in game/audio.js, with the made-up sounds lower because hiss and high tones sound louder to the ear. shotFired plays `shoot` (the recording is a 100% shot; softer shots are quieter, a little higher and low-pass filtered), wallHit, ballHit (the same wall bounce) and a non-fatal obstacleHit play `bounce` scaled by impact speed (touches under 25 px/s are silent), obstacleSmashed plays the type's smashSound or else the generic `smash`, `place` plays when the local player's tap puts the ball in the start zone (not on ballPlaced, which the sim emits only at the shot), waterSplash `water`, holeSink `hole`, boostTriggered `zap`, arrowEntered `wind` (a soft, low gust, one at a time; a super arrow is a little louder and deeper), and terrainChanged into sand plays `sand` when the ball is faster than 60 px/s. At each turn start that is the local player's (every turn in hot-seat), a subtle `ping` plays. The results screen plays `star` (a marimba note with a light maracas shake, climbing do, re, mi) as each star pops and `platinum` (sol, do, mi, sol over a maracas roll) on the platinum reveal, or `noStars` (three tired maracas shakes) when no star was earned. Obstacle types' hitSound and smashSound name entries of `sounds`. tools/make_sounds.py generates wind, zap, sand and the maracas. No sound call may ever appear inside shared/sim/.
 
 Visual effects use the same events. Rendering code may use Math.random.
 
@@ -372,6 +373,7 @@ Smolf's manifest additions (decided 2026-12-21; all optional, so the pack's exam
 - Ground variety (2027-01-01, shared/render/variation.js, drawn into the chunks, so game and editor match): soft light and shade patches from value noise, dithered on the art's 2 px grid with a 4x4 Bayer pattern, and sparse art-pixel details per terrain (grass tufts and flowers, sand pebbles and ripples, ice sparkles and cracks, water glints), only in tiles whose four neighbours are the same terrain. Placement comes from a hash of the tile position, so a map always looks the same. `"groundVariation": false` in data/assets.json turns it off.
 - Camera button (2027-01-01): one button toggles whole-map mode, which then stays for the rest of the match (turn starts, shots and closing an overlay return to the whole map), or returns to following the ball. It shows ◎ when pressing returns to the ball (in whole-map mode, or after the player dragged the view away), else ⤢. Keys: O toggles, R returns to the ball.
 - Walls are drawn by filling each polygon with the repeating wall pattern, plus a darker outline.
+- Border frame (2027-01-01, shared/render/frame.js): the sim already bounces the ball off the world's edges at WALL_RESTITUTION, so a 16 px stone frame is drawn just outside every edge the author has not lined with walls of their own (walls within 4 px of that edge covering 90% of it). The camera may show 16 px beyond each edge so the frame is visible. Render only: no sim or map change.
 - The start zone is a checkered patch with a white border.
 - Debug overlay (key D): collision polygons in red, tile grid, zone cells, ball radius, current state hash, and a live event log.
 

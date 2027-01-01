@@ -5,6 +5,7 @@
 import { CONFIG } from '../config.js';
 import { decodeZone } from '../map/zones.js';
 import { patternFor } from './terrain.js';
+import { framePieces } from './frame.js';
 import { drawZoneIcon, drawObstacle as drawObstacleFallback } from './placeholder.js';
 
 const Z = CONFIG.ZONE_CELL;
@@ -25,6 +26,11 @@ export function drawWalls(ctx, map, bundle, view) {
   ctx.strokeStyle = m.outlineColor || 'rgba(0,0,0,0.75)';
   ctx.lineWidth = 2;
   ctx.lineJoin = 'round';
+  for (const [x0, y0, x1, y1] of framePieces(map)) { // stone frame along the open edges
+    if (!visible(view, x0, y0, x1, y1)) continue;
+    ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+    ctx.strokeRect(x0, y0, x1 - x0, y1 - y0);
+  }
   for (const wall of map.walls) {
     const b = wall.bounds;
     if (!visible(view, b[0], b[1], b[2], b[3])) continue;

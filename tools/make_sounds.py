@@ -3,12 +3,12 @@
 
     python3 tools/make_sounds.py
 
-wind.wav      arrow tiles: a short gust (filtered noise that swells and fades)
+wind.wav      arrow tiles: a soft, low gust (filtered noise that swells and fades)
 zap.wav       boost tiles: an electric zing (rising buzz with crackle)
 sand.wav      entering sand: a soft "shhk" with grains
-maracas.wav   one results star: a single "ch-ka" shake
-maracas_roll.wav  platinum: a quick rolling shake
 ping.wav      your turn: a soft, short bell
+star_note.wav     a results star: a marimba do with a light shake (played as do, re, mi)
+platinum_chime.wav  platinum: sol do mi sol over a maracas roll
 maracas_sad.wav   no stars: three tired, sagging shakes
 
 Fixed seed, so every run writes the same files. The recorded clips (ball_*.m4a,
@@ -72,21 +72,17 @@ class OnePole:
 
 
 def wind():
-    n = int(0.75 * RATE)
-    bp1, bp2 = Bandpass(3.0), Bandpass(6.0)
-    lp = OnePole(2500)
+    """A soft, low gust: broad filtered noise that swells and fades (no whistle)."""
+    n = int(0.9 * RATE)
+    bp = Bandpass(1.2)
+    lp = OnePole(1100)
     out = []
     for i in range(n):
         t = i / n
-        env = math.sin(math.pi * min(1, t / 0.85)) ** 1.6 if t < 0.85 else 0.0
-        env = max(env, 0.0)
-        # the gust rises in pitch, then falls away; a faint whistle rides on top
-        f = 380 + 620 * math.sin(math.pi * t) + 60 * math.sin(2 * math.pi * 5 * t)
-        x = random.uniform(-1, 1)
-        s = bp1(x, f) + 0.35 * bp2(x, f * 2.1)
-        out.append(lp(s) * env)
-    write('wind.wav', out, peak=0.7)
-
+        env = math.sin(math.pi * t) ** 2.2
+        f = 260 + 300 * math.sin(math.pi * t)
+        out.append(lp(bp(random.uniform(-1, 1), f)) * env)
+    write('wind.wav', out, peak=0.6)
 
 def zap():
     n = int(0.32 * RATE)
@@ -137,21 +133,6 @@ def highpassed(samples, freq):
     return [hp(s) for s in samples]
 
 
-def maracas():
-    out = [0.0] * int(0.22 * RATE)
-    shake(out, 0.0, 0.07, 1.0)     # "ch"
-    shake(out, 0.09, 0.06, 0.7)    # "ka"
-    write('maracas.wav', highpassed(out, 2600), peak=0.6)
-
-
-def maracas_roll():
-    out = [0.0] * int(0.75 * RATE)
-    for j in range(7):              # a quickening roll that ends on a strong stroke
-        shake(out, j * 0.075, 0.05, 0.55 + 0.05 * j)
-    shake(out, 0.53, 0.1, 1.2)
-    write('maracas_roll.wav', highpassed(out, 2600), peak=0.65)
-
-
 def maracas_sad():
     """No stars: three tired, slowing shakes that sag (duller and quieter each time)."""
     out = [0.0] * int(1.1 * RATE)
@@ -174,8 +155,45 @@ def ping():
     write('ping.wav', out, peak=0.5)
 
 
+def note(out, start, freq, amp, decay=0.35):
+    """Adds a soft marimba-like note: a round fundamental, a quick-fading 4th partial and a mallet tick."""
+    i0 = int(start * RATE)
+    for k in range(int(decay * 5 * RATE)):
+        if i0 + k >= len(out):
+            break
+        t = k / RATE
+        env = min(1, t / 0.002) * math.exp(-t / decay)
+        s = (math.sin(2 * math.pi * freq * t)
+             + 0.35 * math.sin(2 * math.pi * freq * 4 * t) * math.exp(-t / 0.04)
+             + 0.12 * math.sin(2 * math.pi * freq * 10 * t) * math.exp(-t / 0.012))
+        out[i0 + k] += amp * s * env
+
+
+def star_note():
+    """One results star: do (C5) with a light maracas shake. The game raises it to re and mi."""
+    out = [0.0] * int(0.9 * RATE)
+    note(out, 0.0, 523.25, 1.0)
+    shake_layer = [0.0] * len(out)
+    shake(shake_layer, 0.0, 0.06, 0.35)
+    shake_layer = highpassed(shake_layer, 3000)
+    write('star_note.wav', [a + 0.5 * b for a, b in zip(out, shake_layer)], peak=0.7)
+
+
+def platinum_chime():
+    """Platinum: the scale carries on, sol do mi sol (G5 C6 E6 G6), over a maracas roll."""
+    out = [0.0] * int(1.6 * RATE)
+    for j, f in enumerate((783.99, 1046.5, 1318.5, 1567.98)):
+        note(out, j * 0.09, f, 0.8 + 0.1 * j, decay=0.3 + 0.15 * j)
+    roll = [0.0] * len(out)
+    for j in range(6):
+        shake(roll, j * 0.07, 0.05, 0.35 + 0.05 * j)
+    shake(roll, 0.42, 0.1, 0.7)
+    roll = highpassed(roll, 3000)
+    write('platinum_chime.wav', [a + 0.45 * b for a, b in zip(out, roll)], peak=0.7)
+
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
-    for make in (wind, zap, sand, maracas, maracas_roll, maracas_sad, ping):
+    for make in (wind, zap, sand, maracas_sad, ping, star_note, platinum_chime):
         random.seed(make.__name__)
         make()

@@ -204,7 +204,7 @@ test('with several holes a ball sinks in whichever it reaches, and the event say
   // rolls over the first hole too fast, then drops into the second one further on
   const two = createState(makeMap({ holes: [{ x: 320, y: 420 }, { x: 320, y: 160 }] }), 0);
   putBall(two, 0, 320, 600);
-  fireShot(two, 0, 0, -700);
+  fireShot(two, 0, 0, -900); // faster than HOLE_MAX_CAPTURE_SPEED (700) at the first hole
   let passedFirst = false;
   runShot(two, (s) => { if (s.balls[0].y < 400) passedFirst = true; });
   assert.ok(passedFirst, 'skipped the near hole');

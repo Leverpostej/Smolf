@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import { test, run } from './harness.mjs';
 import { CONFIG } from '../shared/config.js';
+import { framePieces, linedSides, FRAME } from '../shared/render/frame.js';
 import { smoothPolygons, pointInPolygon, layerMask, LAYER_ORDER, CASES } from '../shared/render/smooth.js';
 
 const T = CONFIG.TILE;
@@ -73,6 +74,20 @@ test('smoothed terrain stays within half a tile of the physics boundary (12 rand
     }
   }
   console.log(`       ${checked} points checked, farthest drawn edge ${(worst / T).toFixed(3)} tile from physics`);
+});
+
+test('the border frame covers every open edge outside the map, and skips sides the author walled', () => {
+  const wall = (x0, y0, x1, y1) => ({ bounds: [x0, y0, x1, y1] });
+  const open = { width: 320, height: 480, walls: [] };
+  const F = FRAME;
+  assert.deepEqual(framePieces(open), [[-F, -F, 320 + F, 0], [-F, 480, 320 + F, 480 + F], [-F, 0, 0, 480], [320, 0, 320 + F, 480]]);
+  // the author lined the top with two walls and the left with most of one: those sides get no frame
+  const walled = { width: 320, height: 480, walls: [wall(0, 0, 200, 12), wall(190, 2, 320, 14), wall(0, 20, 10, 470)] };
+  assert.deepEqual(linedSides(walled), { top: true, bottom: false, left: true, right: false });
+  assert.deepEqual(framePieces(walled), [[-F, 480, 320 + F, 480 + F], [320, -F, 320 + F, 480]],
+    'the right piece reaches up into the corner the missing top piece leaves');
+  // a short wall near the bottom edge does not count as lining it
+  assert.equal(linedSides({ width: 320, height: 480, walls: [wall(100, 470, 160, 480)] }).bottom, false);
 });
 
 run();

@@ -37,10 +37,11 @@ export const CONFIG = {
   ARROW:       { accel: 220,  disableEntries: 3, disableWindowS: 4 },
   SUPER_ARROW: { accel: 1200, disableEntries: 3, disableWindowS: 4 },
   // hole
-  HOLE_RADIUS: 16,
-  HOLE_MAX_CAPTURE_SPEED: 420,
-  HOLE_PULL_RADIUS: 30,
-  HOLE_PULL_ACCEL: 400,
+  HOLE_RADIUS: 16,          // px, the drawn hole
+  HOLE_CAPTURE_RADIUS: 20,  // px, how near a slow ball's centre must come to sink (2027-01-01: was the drawn 16)
+  HOLE_MAX_CAPTURE_SPEED: 700, // px/s, faster balls skip over (was 420)
+  HOLE_PULL_RADIUS: 48,     // px (was 30)
+  HOLE_PULL_ACCEL: 900,     // px/s^2 at the centre (was 400)
   MAX_HOLES: 8,             // flags per map (format version 2); a ball may sink in any of them
   // obstacles
   DAMAGE_PER_SPEED: 0.1,

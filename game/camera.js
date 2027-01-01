@@ -3,11 +3,14 @@
 // screen's short side: 1 is the default view, MAX_ZOOM the closest, and the minimum is
 // whichever is smaller of "the whole map fits" and 0.4. UI only; never touches the sim.
 
+import { FRAME } from '../shared/render/frame.js';
+
 const FOLLOW_RATE = 6;   // 1/s, how quickly the camera catches up to its target
 const ZOOM_RATE = 8;     // 1/s, how quickly the zoom eases to its target
 const VIEW_WORLD = 744;  // world px across the short side of the screen at zoom 1 (was 440; 30% further out twice, 2026-12-21)
 const BASE_MIN = 0.35, BASE_MAX = 1.48; // the old 0.6 and 2.5, scaled the same way
 const MAX_ZOOM = 2, MIN_ZOOM_CAP = 0.4;
+const EDGE = FRAME;      // world px the view may show beyond each map edge: the border frame
 
 export class Camera {
   constructor() {
@@ -38,7 +41,7 @@ export class Camera {
   }
 
   /** Zoom factor at which the whole map (or a w x h world rect) fits the view. */
-  fitZoom(w = this.map.width, h = this.map.height) {
+  fitZoom(w = this.map.width + 2 * EDGE, h = this.map.height + 2 * EDGE) {
     return Math.min(this.viewW / w, this.viewH / h) / this.base;
   }
 
@@ -56,8 +59,9 @@ export class Camera {
     const map = this.map;
     if (!map) return;
     const halfW = this.viewW / (2 * this.zoom), halfH = this.viewH / (2 * this.zoom);
-    this.x = map.width <= 2 * halfW ? map.width / 2 : Math.max(halfW, Math.min(map.width - halfW, this.x));
-    this.y = map.height <= 2 * halfH ? map.height / 2 : Math.max(halfH, Math.min(map.height - halfH, this.y));
+    const W = map.width + 2 * EDGE, H = map.height + 2 * EDGE; // the map plus its frame
+    this.x = W <= 2 * halfW ? map.width / 2 : Math.max(halfW - EDGE, Math.min(map.width + EDGE - halfW, this.x));
+    this.y = H <= 2 * halfH ? map.height / 2 : Math.max(halfH - EDGE, Math.min(map.height + EDGE - halfH, this.y));
   }
 
   jumpTo(x, y, z = this.targetZ) {

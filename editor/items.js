@@ -157,7 +157,7 @@ export function toolOptions(item, ctx) { // ctx also: wallStats() -> text
   if (item.point === 'hole') {
     box.append(el('div', 'stats', ctx.holeStats()));
     box.append(el('div', 'hint', item.erase ? 'Click a flag to remove it.'
-      : `Click to add a hole; drag a hole to move it; Delete removes the last one you touched. A ball may sink in any hole. Circles: where it catches the ball (${CONFIG.HOLE_RADIUS} px) and where it pulls (${CONFIG.HOLE_PULL_RADIUS} px).`));
+      : `Click to add a hole; drag a hole to move it; Delete removes the last one you touched. A ball may sink in any hole. Circles: where it catches a slow ball (${CONFIG.HOLE_CAPTURE_RADIUS} px) and where it pulls (${CONFIG.HOLE_PULL_RADIUS} px).`));
   }
   if (item.grid === 'terrain') hints.push('<kbd>1</kbd>–<kbd>4</kbd> terrain · <kbd>E</kbd> eraser');
   if (!item.obstacleTool) hints.push('move: <kbd>Space</kbd>-drag, middle or right mouse');

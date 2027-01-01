@@ -18,7 +18,7 @@ const BOUNCE_MIN_SPEED = 25; // px/s: softer wall touches make no sound (a ball 
 const SAND_MIN_SPEED = 60;   // px/s: rolling into sand slower than this is silent
 const MIN_GAP_S = 0.04;      // the same sound never restarts faster than this (fast-forward, rattles)
 const MAX_VOICES = 14;       // sounds playing at once; extra ones are dropped
-const WIND_GAP_S = 0.35;     // arrows: a ball crossing several arrow cells plays one gust
+const WIND_GAP_S = 0.9;      // arrows: one gust at a time (the clip's length), however many arrow cells
 const SAND_ID = CONFIG.TERRAIN.sand.id;
 const ONSET_LEVEL = 0.03;    // of the clip's peak: where a recording's sound starts
 const PRE_ROLL_S = 0.012;    // kept before that onset, so the attack is not clipped
@@ -30,10 +30,11 @@ const TARGET_LOUDNESS = 0.13; // every clip is levelled so its loudest 100 ms ha
  */
 export const SOUND_VOLUME = {
   shoot: 1, bounce: 1, smash: 1, place: 0.8, water: 0.9, hole: 1,
-  wind: 0.35, windSuper: 0.55, zap: 0.45, sand: 0.5, ping: 0.25, star: 0.5, platinum: 0.55, noStars: 0.55,
+  wind: 0.2, windSuper: 0.3, zap: 0.45, sand: 0.5, ping: 0.25, star: 0.6, platinum: 0.65, noStars: 0.55,
 };
 
 const clamp01 = (x) => Math.max(0, Math.min(1, x));
+const SCALE = [1, 9 / 8, 5 / 4]; // results stars: do, re, mi (the clip is do)
 
 /**
  * Where a clip's sound starts (s, the leading silence to skip) and the gain that levels it.
@@ -183,7 +184,7 @@ export class AudioManager {
   turn() { this.play('ping', { volume: SOUND_VOLUME.ping, gap: 0.5 }); }
 
   /** Results screen: star i (0, 1, 2) pops in. */
-  star(i) { this.play('star', { volume: SOUND_VOLUME.star, rate: 1 + 0.12 * i, gap: 0 }); }
+  star(i) { this.play('star', { volume: SOUND_VOLUME.star, rate: SCALE[i] || 1, gap: 0 }); }
 
   /** Results screen: the stars turn platinum. */
   platinum() { this.play('platinum', { volume: SOUND_VOLUME.platinum, gap: 0 }); }
@@ -199,7 +200,7 @@ const HANDLERS = {
   obstacleHit(a, ev) { a.obstacleSound(ev, 'hitSound', 'bounce'); },
   obstacleSmashed(a, ev) { a.obstacleSound(ev, 'smashSound', 'smash'); },
   wallHit(a, ev) { if (ev.speed >= BOUNCE_MIN_SPEED) a.play('bounce', { ...impactSound(ev.speed), vary: 0.04 }); },
-  ballHit(a, ev) { if (ev.speed >= BOUNCE_MIN_SPEED) a.play('bounce', { ...impactSound(ev.speed), rate: impactSound(ev.speed).rate * 1.3 }); },
+  ballHit(a, ev) { if (ev.speed >= BOUNCE_MIN_SPEED) a.play('bounce', { ...impactSound(ev.speed), volume: impactSound(ev.speed).volume * SOUND_VOLUME.bounce, vary: 0.04 }); }, // the wall bounce
   waterSplash(a) { a.play('water', { volume: SOUND_VOLUME.water }); },
   holeSink(a) { a.play('hole', { volume: SOUND_VOLUME.hole }); },
   terrainChanged(a, ev) {
@@ -210,7 +211,7 @@ const HANDLERS = {
   boostTriggered(a) { a.play('zap', { volume: SOUND_VOLUME.zap, vary: 0.05, gap: 0.08 }); },
   arrowEntered(a, ev) {
     const sup = ev.kind === 'superArrow';
-    a.play('wind', { volume: sup ? SOUND_VOLUME.windSuper : SOUND_VOLUME.wind, rate: sup ? 0.8 : 1.1, vary: 0.05, gap: WIND_GAP_S });
+    a.play('wind', { volume: sup ? SOUND_VOLUME.windSuper : SOUND_VOLUME.wind, rate: sup ? 0.85 : 1, vary: 0.04, gap: WIND_GAP_S });
   },
   arrowDisabled() {},
   shotEnded() {},

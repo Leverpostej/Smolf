@@ -242,7 +242,7 @@ export class EditorView {
     ctx.lineWidth = 2 / z;
     ctx.strokeStyle = '#ffd84a';
     ctx.setLineDash([]);
-    ctx.beginPath(); ctx.arc(h.x, h.y, CONFIG.HOLE_RADIUS, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(h.x, h.y, CONFIG.HOLE_CAPTURE_RADIUS, 0, Math.PI * 2); ctx.stroke();
     ctx.setLineDash([6 / z, 5 / z]);
     ctx.strokeStyle = 'rgba(255,255,255,0.9)';
     ctx.beginPath(); ctx.arc(h.x, h.y, CONFIG.HOLE_PULL_RADIUS, 0, Math.PI * 2); ctx.stroke();
