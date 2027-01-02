@@ -6,6 +6,15 @@
     {"id": "gnome-island", "file": "gnome-island.json", "name": "Gnome Island"},
     {"id": "the-bridge", "file": "the-bridge.json", "name": "The Bridge"},
     {"id": "wall-spiral", "file": "wall-spiral.json", "name": "Wall Spiral"},
-    {"id": "wind-plop", "file": "wind-plop.json", "name": "Wind Plop"}
+    {"id": "wind-plop", "file": "wind-plop.json", "name": "Wind Plop"},
+    {"id": "pinball", "file": "pinball.json", "name": "Pinball"},
+    {"id": "diamond-maze", "file": "diamond-maze.json", "name": "Diamond Maze"},
+    {"id": "mirror-house", "file": "mirror-house.json", "name": "Mirror House"},
+    {"id": "zigzag-canyon", "file": "zigzag-canyon.json", "name": "Zigzag Canyon"},
+    {"id": "cog", "file": "cog.json", "name": "Cog"},
+    {"id": "ice-billiards", "file": "ice-billiards.json", "name": "Ice Rink Billiards"},
+    {"id": "conveyor-factory", "file": "conveyor-factory.json", "name": "Conveyor Factory"},
+    {"id": "twin-towers", "file": "twin-towers.json", "name": "Twin Towers"},
+    {"id": "stairway", "file": "stairway.json", "name": "Stairway"}
   ]
 }
