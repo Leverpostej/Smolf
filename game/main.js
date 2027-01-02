@@ -194,13 +194,15 @@ async function main() {
 
   /** Starts map i. opts (online): { firstShooter, names, local, gate }. Returns the match. */
   async function play(i, opts = {}) {
-    current = await loadEntry(i);
+    // the old match keeps drawing with its own map until the new one is ready (a mix crashes)
+    const next = await loadEntry(i);
     screens.clear();
-    if (!current.ready) {
-      await current.ground.prerender((done, total) => setLoading(`Preparing ${current.rt.name} ${done}/${total}`, done / total));
-      current.ready = true;
+    if (!next.ready) {
+      await next.ground.prerender((done, total) => setLoading(`Preparing ${next.rt.name} ${done}/${total}`, done / total));
+      next.ready = true;
       loading.hidden = true;
     }
+    current = next;
     // lobby-side randomness (online, the host's lobby rolled it); the sim never rolls dice
     const firstShooter = opts.firstShooter ?? (Math.random() < 0.5 ? 0 : 1);
     rollers.forEach((r) => r.reset());
